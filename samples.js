@@ -259,7 +259,7 @@ P({name:"منى عاطف",consultant:"Dr. Hossam",age:"27",sex:"F",
 /* 7 */
 P({name:"فاروق سليم",consultant:"Dr. Bassem",age:"76",
   pastMedical:["Hypertension","Coronary artery disease","Renal impairment of undetermined chronicity (AKI vs CKD)"],
-  encounters:[{type:"consult",department:"القلب",location:"قسطرة الأول",date:"2026-11-18",complaint:"Impaired renal function (creatinine 2.8) after contrast",
+  encounters:[{type:"consult",department:"القلب",location:"قسطرة القلب الأول",date:"2026-11-18",complaint:"Impaired renal function (creatinine 2.8) after contrast",
     diagnosis:"Renal impairment — AKI vs CKD; risk of contrast-associated AKI",
     hpi:"Admitted with typical chest pain for cardiac evaluation. Non-stress assessment: good RV function. Persistent angina → coronary angiography: CAD. Referred to nephrology for creatinine 2.8 after contrast exposure.",
     vitalsLog:[V("2026-11-18",{BP:"120/80",HR:"74",[CL]:"Fully conscious, alert, oriented",Chest:"Clear",LL:"No oedema",Output:"600 / 6 h"})],
