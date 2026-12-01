@@ -554,6 +554,41 @@ td.confc{cursor:pointer}
 .lhrow b{font-size:1.1rem}.lhrow.cur{border-color:var(--accent)}.lhrow.fix b{text-decoration:line-through;color:var(--muted)}
 .fixm{font-size:.7rem;color:var(--muted);margin-inline-start:3px}
 .ocb .ocline{display:none}
+.prevpick{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.prevpick input{width:auto;margin-top:4px}
+.duesec{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.duesec.has{border-color:var(--warn);background:var(--warn-soft)}.duesec.ho{border-color:var(--accent)}
+.duesec .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.duesec h3{margin:0}
+ul.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+li.task{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+li.task .tmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+li.task.done .tmain>span:first-child{text-decoration:line-through;color:var(--muted)}
+li.task.night{border-color:var(--warn)}
+.hdn{font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);color:var(--ink);font-family:var(--f-data);white-space:nowrap}
+.hdn.vet{background:var(--accent);color:var(--on-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:.82rem;background:var(--paper);color:var(--ink)}
+.chip.on{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+.erinfo{border:1.5px dashed var(--accent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.daypick{display:flex;align-items:center;gap:4px;font-size:.9rem}.daypick input{width:auto}
+.hdlogrow{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.hdlogrow.cx{opacity:.6}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+.slot.empty{padding:6px 8px;flex-direction:row;align-items:center;gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--paper);min-width:0;text-align:start;color:var(--ink);font:inherit}
+.slot.empty{border-style:dashed;align-items:flex-start;cursor:pointer;opacity:.85}
+.slot.kC{border-color:#d08a2e}.slot.kB{border-color:#8a5cc2}.slot.bad{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi-soft,transparent)}
+.slot .sl{font-family:var(--f-data);font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--line);align-self:flex-start}
+.slot.kC .sl{background:#f6e3c9;color:#6b4310}.slot.kB .sl{background:#e8dcf6;color:#4a2b73}
+.slhead{display:flex;gap:6px;align-items:center;min-width:0}.slname{font-weight:600;min-width:0;text-align:start;line-height:1.25}
+.slots{align-items:start}
+.slflags{display:flex;flex-wrap:wrap;gap:4px}.flag{font-size:.72rem;padding:2px 6px;border-radius:6px;background:var(--line)}
+.flag.bad{background:var(--hi);color:#fff}.flag.warn{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn)}
+.slot button.okb{border-color:#2e8b57}.slot button.actn{border-color:var(--warn);background:var(--warn-soft)}
+.accrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.accrow.old{opacity:.6}
+.thumbbtn{padding:0;border:none;background:none;width:56px;height:56px}.thumbbtn img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.unitlink{align-self:flex-start;border:1.5px dashed var(--accent);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600}
+table.labsheet input.lcell{width:62px;padding:6px;font-family:var(--f-data)}
+table.labsheet td.name{min-width:120px}
+.duetxt{font-size:.72rem}
 .skel{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .sk{background:linear-gradient(90deg,var(--line) 0%,var(--paper) 50%,var(--line) 100%);background-size:200% 100%;animation:skm 1.2s linear infinite;border-radius:14px}
 .sk-bar{height:52px}.sk-bar2{height:44px}.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk-card{height:230px}.sk-wide{height:90px}
