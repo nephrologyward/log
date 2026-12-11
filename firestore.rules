@@ -34,11 +34,12 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
-    // Edit history: everyone's changes are logged with their own email; nobody can edit or erase it.
+    // Edit history: everyone's changes are logged with their own email; nobody can edit it (an admin can erase all with "Start fresh").
     match /history/{id} {
       allow create: if member() && byMe();
       allow read: if admin();
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if admin();   // only for "Start fresh — delete all data"
     }
 
     // Recently deleted: anything anyone deletes lands here (signed); only admins restore or empty it.
@@ -57,6 +58,16 @@ service cloud.firestore {
       allow read: if member();
       allow create: if member() && request.resource.data.n is int;
       allow update: if member() && request.resource.data.n == resource.data.n + 1;
+      allow delete: if admin();   // "Start fresh" resets the codes to NW-0001
+    }
+    // Drug names not in the drug list (everyone adds them; the admin clears them once defined)
+    match /meta/drugs {
+      allow read, create, update: if member();
+    }
+    // Drug list added by the admin (active ingredient and group)
+    match /meta/drugdict {
+      allow read: if member();
+      allow write: if admin() && byMe();
     }
     match /meta/settings {
       allow read: if member();

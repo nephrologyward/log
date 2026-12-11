@@ -4,7 +4,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   sendEmailVerification, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc,
-  setDoc, updateDoc, deleteDoc, getDoc, getDocs, addDoc, onSnapshot, serverTimestamp, writeBatch, query, orderBy, limit, where,
+  setDoc, updateDoc, deleteDoc, getDoc, getDocs, getDocsFromServer, addDoc, onSnapshot, serverTimestamp, writeBatch, query, orderBy, limit, where,
   FieldPath, deleteField, runTransaction, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app$ = document.getElementById("app");
@@ -59,11 +59,39 @@ const Store = window.Store = {
       tx.set(r, { n: cur + 1, by: Store.email }); return cur + 1; });
     return "NW-" + String(n).padStart(4, "0");
   },
+  // drug list added by the admin, and names not in the list (kept until the admin defines them)
+  saveDrugDict(d) { setDoc(doc(db, "meta", "drugdict"), { d, by: Store.email, at: serverTimestamp() }).catch(fail("save the drug list")); },
+  noteDrugs(u) { setDoc(doc(db, "meta", "drugs"), { u, by: Store.email }, { merge: true }).catch(() => {}); },
+  clearDrugs(keys) { if (!keys.length) return; const args = []; for (const k of keys) args.push(new FieldPath("u", k), deleteField()); updateDoc(doc(db, "meta", "drugs"), ...args).catch(() => {}); },
   saveSettings(x) { setDoc(doc(db, "meta", "settings"), { ...x, by: Store.email, at: serverTimestamp() }).catch(fail("save the settings")); },
   async historyCount() { const s = await getCountFromServer(collection(db, "history")); return s.data().count; },
   async listAllowed() { const s = await getDocs(collection(db, "allowed")); return s.docs.map(d => ({ email: d.id, role: d.data().role || "member" })).sort((a, b) => a.email.localeCompare(b.email)); },
   setAllowed(email, role) { return setDoc(doc(db, "allowed", email), { role, by: Store.email, at: serverTimestamp() }); },
   removeAllowed(email) { return deleteDoc(doc(db, "allowed", email)); },
+  // Admin "Start fresh": erase all patients, photos, edit history and Recently deleted; reset the patient code counter.
+  async wipeAll(progress) {
+    if (!Store.isAdmin) throw new Error("only an admin can do this");
+    if (!navigator.onLine) throw new Error("you are offline — connect to the internet first");
+    const say = t => { try { progress && progress(t); } catch {} };
+    let total = 0, patientsN = 0;
+    // history first: if the Firebase Rules were not updated yet, this fails before anything is deleted
+    for (const name of ["history", "trash", "images", "patients"]) {
+      let snap;
+      try { snap = await getDocsFromServer(collection(db, name)); }
+      catch (e) { throw new Error(e && e.code === "permission-denied" ? "update the Firebase Rules first (see the instructions)" : "check the connection"); }
+      if (name === "patients") patientsN = snap.size;
+      let b = writeBatch(db), n = 0;
+      for (const d of snap.docs) { b.delete(d.ref); n++; total++;
+        if (n >= 400) { await b.commit(); b = writeBatch(db); n = 0; say("Deleting… " + total); } }
+      try { if (n) await b.commit(); }
+      catch (e) { throw new Error(e && e.code === "permission-denied" ? "update the Firebase Rules first (see the instructions)" : "check the connection"); }
+      say("Deleting… " + total);
+    }
+    await setDoc(dirRef(), { p: {} });
+    try { await setDoc(doc(db, "meta", "drugs"), { u: {}, by: Store.email }); } catch {}
+    try { await deleteDoc(doc(db, "meta", "counter")); } catch {}
+    return patientsN;
+  },
 };
 
 // one-time move from the old format (whole patient as one text) to the new one
@@ -149,6 +177,8 @@ function begin(email, role) {
   stopAll();
   unsubs.push(onSnapshot(dirRef(), s => window.onRemoteDir((s.exists() && s.data().p) || {}), () => {}));
   unsubs.push(onSnapshot(doc(db, "meta", "settings"), s => window.onRemoteSettings(s.exists() ? s.data() : null), () => {}));
+  unsubs.push(onSnapshot(doc(db, "meta", "drugdict"), s => window.onRemoteDrugDict && window.onRemoteDrugDict((s.exists() && s.data().d) || {}), () => {}));
+  unsubs.push(onSnapshot(doc(db, "meta", "drugs"), s => window.onRemoteDrugSeen && window.onRemoteDrugSeen((s.exists() && s.data().u) || {}), () => {}));
   unsubs.push(onSnapshot(collection(db, "trash"), snap => {
     const list = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(x => x.kind);
     list.sort((a, b) => (b.ts || 0) - (a.ts || 0)); window.onRemoteTrash(list);
