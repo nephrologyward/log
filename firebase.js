@@ -183,6 +183,7 @@ function begin(email, role) {
     const list = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(x => x.kind);
     list.sort((a, b) => (b.ts || 0) - (a.ts || 0)); window.onRemoteTrash(list);
   }, () => {}));
+  unsubs.push(onSnapshot(collection(db, "presence"), snap => window.onRemotePresence && window.onRemotePresence(snap.docs.map(d => { const x = d.data(); return { email: d.id, pid: x.pid || "", at: (x.at && x.at.toMillis) ? x.at.toMillis() : Date.now() }; })), () => {}));
   let started = false;
   unsubs.push(onSnapshot(query(collection(db, "patients"), where("active", "==", true)), { includeMetadataChanges: true }, snap => {
     if (snap.metadata.hasPendingWrites) setSync(navigator.onLine ? "Saving…" : "Offline — changes saved on this phone", "warn");
@@ -195,6 +196,8 @@ function begin(email, role) {
 }
 Store.watchHistory = () => { if (Store._hw || !Store.isAdmin) return; Store._hw = true;
   unsubs.push(onSnapshot(query(collection(db, "history"), orderBy("ts", "desc"), limit(500)), snap => window.onRemoteHistory(snap.docs.map(d => d.data())), () => { Store._hw = false; })); };
+// Who has which file open right now (one small doc per person; shown as "Also here now").
+Store.setPresence = pid => { if (!Store.email) return; setDoc(doc(db, "presence", Store.email), { pid: pid || "", at: serverTimestamp(), by: Store.email }).catch(() => {}); };
 Store.loadPrefs = async () => { try { const s = await getDoc(doc(db, "prefs", Store.email)); return s.exists() ? s.data() : null; } catch { return null; } };
 Store.savePrefs = x => { setDoc(doc(db, "prefs", Store.email), { ...x, by: Store.email }).catch(() => {}); };
 async function checkMigration() {

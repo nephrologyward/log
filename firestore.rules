@@ -79,6 +79,12 @@ service cloud.firestore {
       allow read, write: if member() && email == me();
     }
 
+    // Who has a patient file open right now (each person writes only their own)
+    match /presence/{email} {
+      allow read: if member();
+      allow write: if member() && email == me() && byMe();
+    }
+
     // Attached images
     match /images/{id} {
       allow read, create, delete: if member();
