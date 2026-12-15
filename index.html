@@ -133,6 +133,7 @@ td.v{font-family:var(--f-data);font-variant-numeric:tabular-nums}
 .daytable td.u{color:var(--muted);font-size:.76rem}
 .cell.H{color:var(--hi);font-weight:600}
 .cell.L{color:var(--lo);font-weight:600}
+.csub{display:block;font-size:.66rem;line-height:1.25;color:var(--muted);font-weight:400;white-space:normal;margin-top:2px}
 .flag{font-family:var(--f-data);font-size:.74rem;border-radius:4px;padding:1px 6px}
 .flag.H{background:var(--hi-soft);color:var(--hi)}
 .flag.L{background:var(--lo-soft);color:var(--lo)}
@@ -334,6 +335,7 @@ button.newsec{cursor:pointer}
 .mixwarn{border-color:var(--hi)!important;background:color-mix(in srgb,var(--hi) 8%,var(--paper))!important}
 .mixwarn b{color:var(--hi)}
 .m3{align-items:flex-start;flex-wrap:nowrap}.m3 .mname{flex-direction:column;align-items:flex-start;gap:1px;flex:1 1 auto}.m3 .mn{font-size:.98rem}.m3 .md{font-family:var(--f-data);font-size:.85rem;color:var(--muted)}.m3 .md.rate{color:var(--accent);font-weight:600}.m3 .ing{margin:0}.m3 .since{white-space:nowrap;padding-top:3px;text-align:end}
+.fgrid .field:has(.freqf){grid-column:1/-1}.nfwrap{display:flex;flex-direction:column;gap:10px}.nofield .nfrow{flex-wrap:nowrap;align-items:flex-start;padding:4px 0}.nofield .nfrow span{flex:1;min-width:0}.nofield .nfrow .okbtn{flex:none}.nofield.gen{background:var(--paper);border-color:var(--line)}.nofield.gen b{color:var(--ink)}
 .rowmenu{gap:8px}.rowmenu button{width:100%}.rowmenu .danger{color:var(--hi);border-color:color-mix(in srgb,var(--hi) 40%,var(--line))}
 .stiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .stile{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
@@ -474,6 +476,10 @@ header.brand{position:relative}
 .ccard .names li button{all:unset;display:block;width:100%;padding:3px 0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;box-sizing:border-box}
 .ccard .names li button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
 .ccard .hdcols li button{padding:3px 0}
+.locgrps{display:flex;flex-direction:column;gap:10px}
+.locgrp{display:flex;flex-direction:column;gap:2px}
+.loctag{align-self:flex-end;font-size:.72rem;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:1px 7px;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .locgrp .names li button{text-align:right}
 .helplist{display:flex;flex-direction:column;gap:12px}
 .helplist .hi{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;font-size:.92rem}
 .helplist .hk{font-weight:700}
