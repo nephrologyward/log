@@ -473,7 +473,7 @@ header.brand{position:relative}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:.86rem;font-weight:600;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .ccard .chead{border:none;width:100%;cursor:pointer;font:inherit;box-shadow:none}
 .ccard .chead:hover{filter:brightness(1.08)}
-.ccard .names li button{all:unset;display:block;width:100%;padding:3px 0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;box-sizing:border-box}
+.ccard .names li button{all:unset;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;padding:3px 0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;box-sizing:border-box}
 .ccard .names li button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
 .ccard .hdcols li button{padding:3px 0}
 .locgrps{display:flex;flex-direction:column;gap:10px}
@@ -591,6 +591,8 @@ button.clbtn{background:none;border:1px solid transparent;border-radius:10px;pad
 button.clbtn:hover,button.clbtn:focus-visible{border-color:var(--line)}
 .clmark{color:var(--accent);font-size:.85rem}.clgo{color:var(--muted)}
 .longp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* tappable things never get text-selected by a long touch */
+button,summary,[role=button],.chip,td.tapc,td.confc,.theme{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 
 td.tapc{cursor:pointer}td.tapc:active{background:var(--line)}
 td.confc{cursor:pointer}
